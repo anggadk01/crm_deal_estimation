@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="crm_estimation.Dashboard">
+        <div class="o_action o_crm_estimation_dashboard overflow-auto p-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="m-0">CRM Estimation Dashboard</h2>
+                <button class="btn btn-secondary" t-on-click="loadData">Refresh</button>
+            </div>
+            <div t-if="state.loading" class="text-muted">Loading...</div>
+            <t t-else="">
+                <div class="row g-3 mb-4">
+                    <div class="col-md-3">
+                        <div class="card text-center p-3">
+                            <div class="text-muted">High-Value Deals</div>
+                            <div class="fs-2 fw-bold" t-out="state.data.total_count"/>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center p-3">
+                            <div class="text-muted">High-Value Estimation</div>
+                            <div class="fs-2 fw-bold" t-out="formatAmount(state.data.total_amount)"/>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center p-3">
+                            <div class="text-muted">Deals with Estimation</div>
+                            <div class="fs-2 fw-bold" t-out="state.data.overall_count"/>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center p-3">
+                            <div class="text-muted">Total Estimation</div>
+                            <div class="fs-2 fw-bold" t-out="formatAmount(state.data.overall_amount)"/>
+                        </div>
+                    </div>
+                </div>
+                <h4>Top High-Value Opportunities</h4>
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Opportunity</th>
+                            <th>Customer</th>
+                            <th>Stage</th>
+                            <th class="text-end">Total Estimation</th>
+                            <th>Last Reviewed</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="state.data.records" t-as="rec" t-key="rec.id"
+                            class="cursor-pointer" t-on-click="() => this.openLead(rec.id)">
+                            <td t-out="rec.estimation_code"/>
+                            <td t-out="rec.name"/>
+                            <td t-out="rec.partner_id ? rec.partner_id.name : '-'"/>
+                            <td t-out="rec.stage_id ? rec.stage_id.name : '-'"/>
+                            <td class="text-end" t-out="formatAmount(rec.total_estimation_amount)"/>
+                            <td t-out="formatDate(rec.last_reviewed_date)"/>
+                        </tr>
+                        <tr t-if="!state.data.records.length">
+                            <td colspan="6" class="text-center text-muted">No high-value opportunities.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </t>
+        </div>
+    </t>
+</templates>

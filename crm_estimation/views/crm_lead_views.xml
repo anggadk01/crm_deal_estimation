@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_view_form_inherit_estimation" model="ir.ui.view">
+        <field name="name">crm.lead.form.inherit.estimation</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_mark_reviewed" type="object"
+                        string="Mark as Reviewed"
+                        invisible="not estimation_line_ids"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Deal Estimation" name="deal_estimation">
+                    <group>
+                        <group>
+                            <field name="estimation_code"/>
+                            <field name="last_reviewed_date"/>
+                        </group>
+                        <group>
+                            <field name="company_currency" invisible="1"/>
+                            <field name="total_estimation_amount"/>
+                            <field name="is_high_value_deal"/>
+                        </group>
+                    </group>
+                    <field name="estimation_line_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="category"/>
+                            <field name="quantity"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="unit_price"/>
+                            <field name="discount"/>
+                            <field name="subtotal"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
